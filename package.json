@@ -9,6 +9,7 @@
     "pnpm": ">=12.23.0"
   },
   "devDependencies": {
-    "turbo": "^2.11.13"
+    "turbo": "^2.11.13",
+    "typescript": "^6.0.3"
   }
 }
