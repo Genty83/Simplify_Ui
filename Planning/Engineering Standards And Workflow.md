@@ -1,12 +1,9 @@
-
+# Engineering Standards and Workflow
 
 **Project:** SimplifyUI
-
 **Scope:** Public, free SimplifyUI monorepo
-
-**Status:** Planning baseline
-
-**Last updated:** 23 November 2026
+**Status:** Active engineering baseline
+**Last updated:** 29 November 2026
 
 ---
 
@@ -23,27 +20,16 @@ The project should favour straightforward, well-structured solutions over unnece
 ### Guiding principles
 
 - SOLID
-
 - DRY – Don't Repeat Yourself
-
 - KISS – Keep It Simple
-
 - YAGNI – You Aren't Gonna Need It
-
 - Composition over inheritance
-
 - High cohesion and low coupling
-
 - Immutability where practical
-
 - Type safety
-
 - Testability first
-
 - Explicit dependencies and clear package boundaries
-
 - Accessibility and performance as core requirements
-
 
 The guiding principle is:
 
@@ -55,9 +41,13 @@ The guiding principle is:
 
 SimplifyUI is a public monorepo containing the free packages that form the core UI ecosystem.
 
-The planned package structure is:
+The planned workspace structure is:
 
-```
+```text
+apps/
+├── simplify-desktop-gallery/
+└── simplify-ui/
+
 packages/
 ├── shared/
 ├── theme/
@@ -69,29 +59,31 @@ packages/
 
 ### Package responsibilities
 
-|Package|Responsibility|
+| Package | Responsibility |
 |---|---|
-|`@simplify-ui/shared`|Framework-independent shared utilities, types and foundations|
-|`@simplify-ui/theme`|SimplifyPalette, themes, design tokens and theme utilities|
-|`@simplify-ui/icons`|Shared icon library|
-|`@simplify-ui/layout`|Shared layout foundations and reusable layout functionality|
-|`@simplify-ui/desktop`|Desktop-oriented UI components|
-|`@simplify-ui/web`|Web-oriented UI components|
+| `@simplify-ui/shared` | Framework-independent shared utilities, types and foundations |
+| `@simplify-ui/theme` | SimplifyPalette, themes, design tokens and theme utilities |
+| `@simplify-ui/icons` | Shared icon library |
+| `@simplify-ui/layout` | Shared layout foundations and reusable layout functionality |
+| `@simplify-ui/desktop` | Desktop-oriented UI components |
+| `@simplify-ui/web` | Web-oriented UI components |
+
+The applications have separate responsibilities:
+
+| Application | Responsibility |
+|---|---|
+| `simplify-desktop-gallery` | Component showcase, playground and documentation experience |
+| `simplify-ui` | Web application and web-facing SimplifyUI experience |
 
 Package boundaries should be deliberate.
 
 - Shared foundations must not depend on higher-level UI packages.
-
 - Framework-independent logic should remain separate from React-specific functionality wherever practical.
-
 - Packages should expose deliberate public entry points.
-
 - Internal implementation details should not become public APIs accidentally.
-
 - Circular dependencies must be avoided.
-
 - Dependencies between packages must be explicit.
-
+- Applications may consume packages but should not become dependencies of the package ecosystem.
 
 ### SimplifyUI Pro
 
@@ -109,40 +101,44 @@ Pro repository structure, engineering standards, release workflows and licensing
 
 ## 3. Development Toolchain
 
-The project will use the following development tools.
+The project uses the following development tools.
 
-|Tool|Purpose|
+| Tool | Purpose |
 |---|---|
-|pnpm|Package management and workspace management|
-|Turborepo|Monorepo task orchestration and caching|
-|TypeScript|Static typing and type safety|
-|tsdown|Package building and bundling|
-|Vitest|Unit and integration testing|
-|React Testing Library|React component testing|
-|Playwright|Browser and end-to-end testing|
-|ESLint|Code quality and static analysis|
-|Prettier|Consistent code formatting|
-|Storybook|Isolated component development and documentation|
-|Changesets|Package versioning and release management|
+| pnpm | Package management and workspace management |
+| Turborepo | Monorepo task orchestration and caching |
+| TypeScript | Static typing and type safety |
+| tsdown | Package building and bundling |
+| Vitest | Unit and integration testing |
+| React Testing Library | React component testing |
+| Playwright | Browser and end-to-end testing |
+| ESLint | Code quality and static analysis |
+| Prettier | Consistent code formatting |
+| Storybook | Isolated component development and documentation |
+| Changesets | Package versioning and release management |
+
+The tools above represent the selected development toolchain. Their configuration and integration will be introduced and validated as the relevant implementation phases progress.
 
 ### Package management
 
-pnpm will manage the monorepo and its workspaces.
+pnpm manages the monorepo and its workspaces.
+
+The repository currently establishes:
+
+- pnpm `12.23.0` as the package manager version.
+- Node.js `26` as the repository development runtime version.
+- A committed lockfile.
+- A pnpm workspace covering `apps/*` and `packages/*`.
 
 Standards:
 
 - Use pnpm consistently.
-
 - Commit the lockfile.
-
 - Use frozen lockfile installation in CI.
-
 - Avoid unnecessary dependencies.
-
 - Prefer workspace dependencies for internal packages.
-
 - Keep dependency versions controlled and consistent.
-
+- Use the repository's declared package manager and runtime versions rather than relying on globally installed alternatives.
 
 ### Build system
 
@@ -153,27 +149,30 @@ It will be used to build distributable package outputs and TypeScript declaratio
 The initial implementation must validate:
 
 - ESM and CommonJS requirements.
-
 - TypeScript declaration generation.
-
 - Multiple package entry points.
-
 - External dependencies and React peer dependencies.
-
 - CSS handling.
-
 - Tree-shaking.
-
 - Compatibility with the intended package structure.
-
 
 The first package build will act as the validation point. Configuration can be refined based on practical results.
 
 ### Runtime versions
 
-Node.js and pnpm versions must be explicitly controlled.
+Runtime and package manager versions must be explicitly controlled.
 
-The minimum supported Node.js version and package manager version will be established when the initial repository configuration is implemented.
+The current repository configuration establishes:
+
+| Setting | Current value |
+|---|---|
+| Node.js runtime | `26` |
+| Node.js engine requirement | `>=26.0.0` |
+| pnpm | `12.23.0` |
+| pnpm engine requirement | `>=12.23.0` |
+| Package manager declaration | `pnpm@12.23.0` |
+
+The `.node-version` file provides the repository's Node.js version reference.
 
 CI must use the agreed versions consistently.
 
@@ -186,89 +185,91 @@ Production code must be clear, concise, predictable and maintainable.
 ### General requirements
 
 - Use TypeScript throughout the project.
-
 - Prefer explicit types where they improve clarity and API safety.
-
 - Avoid unnecessary abstractions and premature generalisation.
-
 - Avoid duplicated logic where a shared implementation is justified.
-
 - Prefer composition over inheritance.
-
 - Avoid magic numbers and unexplained constants.
-
 - Keep functions and modules focused.
-
 - Avoid unnecessary state and side effects.
-
 - Handle errors deliberately.
-
 - Avoid circular dependencies.
-
 - Keep public APIs intentional and stable.
-
+- Prefer pure functions where practical.
+- Make dependencies explicit rather than hiding them behind unnecessary global state.
 
 ### Package architecture
 
 - Keep package responsibilities clearly defined.
-
 - Separate framework-independent logic from framework-specific integration.
-
 - Keep internal implementation details private.
-
 - Expose functionality through deliberate public entry points.
-
 - Avoid exposing internal types unless they are part of the intended public API.
-
 - Prefer explicit dependency relationships.
-
+- Avoid introducing dependencies between packages without a clear architectural reason.
+- Keep shared foundations independent of higher-level packages.
 
 ### TypeScript
 
+TypeScript is the standard language for application and package implementation.
+
+The repository uses a shared TypeScript configuration as the foundation for consistent compiler behaviour.
+
+#### Configuration inheritance
+
+The root `tsconfig.base.json` must remain framework-neutral.
+
+Every workspace package and application should extend the shared base configuration rather than independently redefining common compiler settings.
+
+Project-specific configuration should be introduced only where required.
+
+- React-specific compiler settings belong in React projects.
+- JSX configuration belongs in projects that compile JSX.
+- DOM libraries and browser types should only be included where browser APIs are required.
+- Node.js types should only be included where Node.js APIs are required.
+- Package and application configurations should define their own appropriate `include`, `exclude` and other project-specific settings.
+- Shared strictness must be preserved unless a justified exception is documented.
+
+The root `tsconfig.json` is a repository-level configuration. It must not unintentionally compile every workspace project as one application.
+
+Separate build-specific TypeScript configurations should only be introduced when a genuine requirement justifies them.
+
+#### TypeScript conventions
+
 - Avoid `any` unless there is a documented and justified reason.
-
 - Prefer `unknown` when the type is genuinely unknown.
-
 - Use readonly types where appropriate.
-
 - Prefer discriminated unions for state-dependent behaviour.
-
 - Keep public types and interfaces documented.
-
 - Avoid unnecessary type complexity.
+- Prefer inference where it improves readability without reducing API clarity.
+- Keep compiler checks consistent across workspace projects.
 
+Type checking should use a consistent command convention across packages and applications. The exact root and package-level commands will be established as the workspace tooling is implemented.
+
+Declaration generation is part of the package build strategy and will be validated through tsdown rather than assumed to be the responsibility of ordinary type-checking commands.
 
 ### React components
 
 - Components should have clear responsibilities.
-
 - Prefer composition and reusable primitives.
-
 - Avoid excessive prop complexity.
-
 - Keep hooks focused on specific behaviour.
-
 - Keep business logic outside rendering components where practical.
-
 - Consider accessibility, keyboard interaction and focus management.
-
 - Avoid unnecessary rendering and state updates.
-
+- Keep React-specific implementation out of framework-independent packages.
 
 ### Performance
 
 Performance is an important design consideration throughout SimplifyUI.
 
 - Avoid unnecessary allocations and calculations.
-
 - Use virtualisation where appropriate for large datasets.
-
 - Avoid unnecessary React rendering.
-
 - Keep expensive operations out of rendering paths.
-
 - Use profiling and measurement before introducing optimisation complexity.
-
+- Prefer predictable performance characteristics over premature optimisation.
 
 Performance-critical Pro functionality will require additional validation in its own development process.
 
@@ -285,17 +286,11 @@ Public types, interfaces and APIs must include appropriate documentation.
 Documentation should explain:
 
 - Purpose and responsibilities.
-
 - Parameters and properties.
-
 - Return values.
-
 - Constraints and expected behaviour.
-
 - Important defaults.
-
 - Complex or non-obvious implementation decisions.
-
 
 Not every private variable or trivial function requires a comment.
 
@@ -307,43 +302,37 @@ Modules should include a concise header identifying their purpose and responsibi
 
 Documentation should remain readable and proportionate to the complexity of the module.
 
+Module documentation should describe the module's responsibilities rather than duplicate implementation details or internal file paths.
+
 ### Repository documentation
 
 The repository must maintain:
 
 - `README.md`
-
 - `CONTRIBUTING.md`
-
 - `CODE_OF_CONDUCT.md`
-
 - `SECURITY.md`
-
 - `LICENSE`
-
 
 Additional documentation should cover:
 
 - Architecture and package responsibilities.
-
 - Installation and usage.
-
 - Development setup.
-
 - Testing and quality checks.
-
 - Release procedures.
 
-
 Package-level documentation should be provided where it materially improves discoverability and usability.
+
+Planning and design decisions should be maintained in the repository's Obsidian documentation so that the project has a clear and accessible record of its direction.
 
 ---
 
 ## 6. Branching Strategy
 
-SimplifyUI will use **GitHub Flow**.
+SimplifyUI uses **GitHub Flow**.
 
-The `main` branch represents the stable, buildable state of the project.
+The `main` branch represents the stable, validated state of the project.
 
 Direct commits and pushes to `main` are prohibited.
 
@@ -355,18 +344,18 @@ This requirement applies even during solo development.
 
 Branches should use descriptive prefixes:
 
-|Prefix|Purpose|
+| Prefix | Purpose |
 |---|---|
-|`feat/`|New functionality|
-|`fix/`|Bug fixes|
-|`refactor/`|Code restructuring|
-|`docs/`|Documentation changes|
-|`chore/`|Maintenance and tooling|
-|`test/`|Test-related changes|
+| `feat/` | New functionality |
+| `fix/` | Bug fixes |
+| `refactor/` | Code restructuring |
+| `docs/` | Documentation changes |
+| `chore/` | Maintenance and tooling |
+| `test/` | Test-related changes |
 
 Examples:
 
-```
+```text
 feat/theme-tokens
 fix/button-disabled-state
 refactor/shared-utilities
@@ -386,15 +375,10 @@ Short-lived branches should be used for small fixes and documentation changes.
 Long-running feature branches should:
 
 - Regularly incorporate changes from `main`.
-
 - Prefer merging `main` into the feature branch.
-
 - Avoid rebasing shared branches.
-
 - Resolve conflicts before submitting for final review.
-
 - Rerun relevant checks after synchronisation.
-
 
 ---
 
@@ -404,22 +388,24 @@ All commits should follow **Conventional Commits**.
 
 Format:
 
-```
+```text
 type(scope): description
 ```
 
 Examples:
 
-```
+```text
 feat(theme): add semantic colour tokens
 fix(button): correct disabled state styling
 refactor(shared): simplify class utilities
 test(grid): add responsive layout tests
 docs: update architecture documentation
-chore: update development dependencies
+chore(tooling): establish TypeScript infrastructure
 ```
 
 Commit types should be meaningful and consistent.
+
+Scopes should identify the relevant package, application or area of work where appropriate.
 
 Commits should represent logical changes rather than arbitrary editing sessions.
 
@@ -440,13 +426,9 @@ Draft pull requests are encouraged for work in progress.
 They allow:
 
 - Early visibility of changes.
-
 - Feedback before implementation is complete.
-
 - CI validation during development.
-
 - Discussion of architectural decisions.
-
 
 Draft pull requests cannot be merged.
 
@@ -457,42 +439,27 @@ They must be marked as ready for review and satisfy all merge requirements befor
 A pull request should include:
 
 1. Summary of the changes.
-
 2. Reason for the changes.
-
 3. Implementation details.
-
 4. Testing performed.
-
 5. Documentation updates.
-
 6. Breaking changes, where applicable.
 
-
-A pull request template will provide a consistent structure.
+A pull request template provides a consistent structure.
 
 ### Pull request checklist
 
 Before merging, contributors should confirm:
 
 - Implementation is complete.
-
 - Code follows project standards.
-
 - Relevant tests have been added or updated.
-
 - Formatting and linting pass.
-
 - Type checks pass.
-
-- Builds pass.
-
+- Builds pass where applicable.
 - Documentation is updated.
-
 - No unintended breaking changes are introduced.
-
 - All review conversations are resolved.
-
 
 ### Merging
 
@@ -512,18 +479,20 @@ When additional contributors join, at least one approval should be required befo
 
 ## 9. Pull Request Labels
 
-The repository will use a consistent set of labels.
+The repository uses a consistent set of labels to communicate the purpose and impact of changes.
 
-|Label|Purpose|
-|---|---|
-|`feature`|New functionality|
-|`bug`|Bug fixes|
-|`documentation`|Documentation changes|
-|`refactor`|Code restructuring|
-|`breaking-change`|Changes that break compatibility|
-|`dependencies`|Dependency updates|
+The label system includes:
 
-Labels should make it easier to understand the purpose and impact of changes.
+- Change type.
+- Priority.
+- Development area.
+- Relevant task or work classification.
+
+Labels should make it easier to understand, organise and filter project work.
+
+GitHub Projects provides the additional structured fields required to manage work, including status, priority, phase, area and task identifiers.
+
+Labels and project fields should complement each other rather than duplicate the same information unnecessarily.
 
 ---
 
@@ -534,17 +503,11 @@ Quality checks must be automated wherever practical.
 The project will use:
 
 - Prettier for formatting.
-
 - ESLint for code quality.
-
 - TypeScript for static type checking.
-
 - Vitest for unit and integration tests.
-
 - React Testing Library for component behaviour.
-
 - Playwright for browser and end-to-end testing.
-
 
 ### Testing principles
 
@@ -552,14 +515,14 @@ Tests should validate behaviour rather than implementation details.
 
 Coverage expectations should reflect the responsibility and risk of each package.
 
-|Area|Testing expectations|
+| Area | Testing expectations |
 |---|---|
-|Shared utilities|Very high coverage|
-|Theme and tokens|Comprehensive validation|
-|Icons|Rendering and export validation|
-|UI components|Behaviour, accessibility and interaction|
-|Layout systems|Responsive and integration testing|
-|Complex functionality|Performance and integration testing|
+| Shared utilities | Very high coverage |
+| Theme and tokens | Comprehensive validation |
+| Icons | Rendering and export validation |
+| UI components | Behaviour, accessibility and interaction |
+| Layout systems | Responsive and integration testing |
+| Complex functionality | Performance and integration testing |
 
 A single arbitrary coverage percentage will not be imposed across every package.
 
@@ -570,15 +533,12 @@ Code coverage should be measured and reported, with a coverage service considere
 Pull requests must pass:
 
 1. Formatting validation.
-
 2. ESLint.
-
 3. TypeScript type checking.
-
 4. Relevant automated tests.
-
 5. Relevant package builds.
 
+Additional browser and end-to-end checks will be required when the relevant applications and testing infrastructure are introduced.
 
 ### Affected package execution
 
@@ -594,11 +554,11 @@ The exact affected-package commands and dependency behaviour must be validated d
 
 ## 11. GitHub Actions
 
-GitHub Actions will automate quality checks, security checks and releases.
+GitHub Actions automates quality checks, security checks and releases.
 
 The workflow architecture should remain simple and maintainable.
 
-Four separate workflows are planned.
+The intended workflow responsibilities are separated into four areas.
 
 ### 11.1 Pull Request CI
 
@@ -609,19 +569,15 @@ Runs when a pull request is opened, updated or marked ready for review.
 Responsibilities:
 
 - Install dependencies.
-
 - Validate formatting.
-
 - Run ESLint.
-
 - Run TypeScript checks.
-
 - Run relevant tests.
-
 - Build affected packages.
 
-
 Successful completion is required before merging.
+
+The current reusable CI infrastructure provides a foundation for these checks. The remaining quality gates will be integrated as their tooling is established.
 
 ### 11.2 Main Branch Validation
 
@@ -632,13 +588,11 @@ Runs after changes are merged into `main`.
 Responsibilities:
 
 - Validate the integrated repository.
-
 - Run relevant quality checks.
-
 - Confirm package builds.
-
 - Detect integration issues.
 
+The workflow should validate the committed state of the main branch independently of the pull request that introduced the changes.
 
 ### 11.3 Security and Dependency Checks
 
@@ -647,17 +601,14 @@ Responsibilities:
 Responsibilities:
 
 - Dependency vulnerability checks.
-
 - CodeQL analysis.
-
 - Dependency security monitoring.
-
 - GitHub security integrations.
-
 - Workflow security validation.
 
-
 Security checks should be configured to run independently of ordinary PR validation where appropriate.
+
+Dependabot and repository security configuration have been established as part of the repository foundation.
 
 ### 11.4 Release and Publishing
 
@@ -666,48 +617,30 @@ Security checks should be configured to run independently of ordinary PR validat
 Responsibilities:
 
 - Process Changesets.
-
 - Prepare version updates.
-
 - Generate changelogs.
-
 - Build packages.
-
 - Publish approved packages to npm.
-
 - Create GitHub releases where appropriate.
-
 
 Release publishing must remain separate from ordinary CI.
 
 ### Workflow standards
 
 - Use GitHub-hosted runners initially.
-
 - Use least-privilege workflow permissions.
-
 - Default to read-only permissions where possible.
-
 - Pin third-party GitHub Actions to full commit SHAs.
-
 - Keep secrets restricted to trusted workflows.
-
 - Avoid privileged workflows on untrusted pull requests.
-
 - Avoid `pull_request_target` for ordinary build and test workflows.
-
 - Use frozen lockfile installation.
-
 - Control Node.js and pnpm versions.
-
 - Cancel obsolete workflow runs where appropriate.
-
 - Keep required status check names stable.
-
 - Reuse workflow logic where it reduces duplication without adding unnecessary complexity.
 
-
-Remote caching can be considered later.
+Remote caching can be considered later when the benefits justify the additional configuration and maintenance.
 
 ---
 
@@ -715,43 +648,34 @@ Remote caching can be considered later.
 
 Security is a core engineering requirement.
 
-Since the SimplifyUI repository is public, GitHub's free security features will be used wherever available.
+Since the SimplifyUI repository is public, GitHub's available security features will be used wherever practical.
 
 ### GitHub security features
 
-The following features should be enabled:
+The repository security baseline includes:
 
-|Feature|Purpose|
+| Feature | Purpose |
 |---|---|
-|Dependabot alerts|Identify vulnerable dependencies|
-|Dependabot security updates|Propose automated security fixes|
-|Dependency graph|Track project dependencies|
-|CodeQL|Analyse source code for security vulnerabilities|
-|Secret scanning|Detect accidentally committed credentials|
-|Push protection|Help prevent secrets being committed|
+| Dependabot alerts | Identify vulnerable dependencies |
+| Dependabot security updates | Propose automated security fixes |
+| Dependency graph | Track project dependencies |
+| CodeQL | Analyse source code for security vulnerabilities |
+| Secret scanning | Detect accidentally committed credentials |
+| Push protection | Help prevent secrets being committed |
+
+Repository security settings have been configured as part of the repository foundation.
 
 ### Additional security practices
 
 - Keep dependencies updated.
-
 - Review dependency update pull requests.
-
 - Avoid unnecessary third-party dependencies.
-
 - Never commit API keys, tokens or credentials.
-
 - Use environment secrets appropriately.
-
 - Apply least-privilege access.
-
 - Review GitHub Actions permissions.
-
 - Keep repository access restricted to trusted contributors.
-
 - Maintain a `SECURITY.md` file explaining how to report vulnerabilities.
-
-
-GitHub security feature availability should be verified against the repository's current plan and settings during setup.
 
 Security should be built into the development process rather than treated as a final release check.
 
@@ -761,26 +685,21 @@ Security should be built into the development process rather than treated as a f
 
 The `main` branch must be protected.
 
-The following protections should be configured:
+The repository's branch protection configuration should:
 
 - Require pull requests before merging.
-
 - Prevent direct pushes.
-
 - Prevent force pushes.
-
 - Require successful CI checks.
-
 - Require resolved review conversations.
-
 - Require approval when additional contributors join.
-
 - Enforce the agreed merge strategy.
-
 
 Linear history may be enabled if compatible with the chosen squash-merging configuration.
 
-Branch protection must be configured to support solo development without introducing an approval requirement that cannot be satisfied.
+Branch protection must support solo development without introducing an approval requirement that cannot be satisfied.
+
+Repository protection and the associated GitHub workflow have been established as part of the repository foundation.
 
 ---
 
@@ -790,15 +709,15 @@ SimplifyUI will use **Semantic Versioning (SemVer)**.
 
 Version format:
 
-```
+```text
 MAJOR.MINOR.PATCH
 ```
 
-|Version change|Meaning|
+| Version change | Meaning |
 |---|---|
-|MAJOR|Breaking changes|
-|MINOR|Backwards-compatible functionality|
-|PATCH|Backwards-compatible fixes|
+| MAJOR | Breaking changes |
+| MINOR | Backwards-compatible functionality |
+| PATCH | Backwards-compatible fixes |
 
 ### Independent package versioning
 
@@ -806,13 +725,13 @@ Each package will have its own version.
 
 For example:
 
-```
-@​simplify-ui/shared     1.2.0
-@​simplify-ui/theme      1.1.0
-@​simplify-ui/icons      1.0.2
-@​simplify-ui/layout     1.0.0
-@​simplify-ui/desktop    1.3.0
-@​simplify-ui/web        1.1.0
+```text
+@simplify-ui/shared    1.2.0
+@simplify-ui/theme     1.1.0
+@simplify-ui/icons     1.0.2
+@simplify-ui/layout    1.0.0
+@simplify-ui/desktop   1.3.0
+@simplify-ui/web       1.1.0
 ```
 
 Packages should only receive new versions when their own changes require them.
@@ -824,15 +743,10 @@ This avoids unnecessary releases and allows packages to evolve independently.
 Changesets will manage:
 
 - Version updates.
-
 - Release notes.
-
 - Package changelogs.
-
 - Release preparation.
-
 - Package dependency version updates where required.
-
 
 Changesets should be added when a pull request introduces a change that affects a published package.
 
@@ -847,17 +761,11 @@ Publishing will be automated through a dedicated GitHub Actions release workflow
 The workflow must:
 
 - Process approved changesets.
-
 - Determine package version changes.
-
 - Build packages.
-
 - Publish the appropriate packages.
-
 - Preserve package dependency compatibility.
-
 - Produce release records and changelogs.
-
 
 The exact publishing permissions and authentication method will be finalised during implementation.
 
@@ -872,17 +780,11 @@ A compact horizontal badge row will appear directly below the project title and 
 Planned badges:
 
 - Build status.
-
 - Test status.
-
 - Code coverage.
-
 - Licence.
-
 - TypeScript.
-
 - pnpm.
-
 
 Shields.io will be used to provide badges.
 
@@ -896,87 +798,148 @@ Additional badges, such as Storybook or package versions, may be introduced when
 
 ## 16. Repository Governance Files
 
-The repository will maintain the following governance files:
+The repository maintains the following governance files:
 
-|File|Purpose|
+| File | Purpose |
 |---|---|
-|`README.md`|Project introduction and usage|
-|`CONTRIBUTING.md`|Contribution and development instructions|
-|`CODE_OF_CONDUCT.md`|Expected contributor behaviour|
-|`SECURITY.md`|Security vulnerability reporting|
-|`LICENSE`|Project licensing terms|
+| `README.md` | Project introduction and usage |
+| `CONTRIBUTING.md` | Contribution and development instructions |
+| `CODE_OF_CONDUCT.md` | Expected contributor behaviour |
+| `SECURITY.md` | Security vulnerability reporting |
+| `LICENSE` | Project licensing terms |
 
-GitHub issue templates and pull request templates will also be established.
+GitHub issue templates and pull request templates provide a consistent contribution workflow.
 
 These files should be maintained as the project evolves.
 
 The licensing arrangements for individual packages must be consistent with the intended free ecosystem distribution model.
 
+Repository governance should remain proportionate to the project's size and contributor model. Additional process should only be introduced where it provides a clear benefit.
+
 ---
 
 ## 17. Implementation Priorities
 
-The standards in this document define the intended approach. Some technical details must still be validated during implementation.
+The standards in this document define the agreed engineering baseline.
 
-The initial implementation should proceed in a controlled order.
+Implementation is being completed in controlled phases. Existing repository infrastructure should be treated as established where it has already been implemented and validated; remaining work should follow the current project roadmap.
 
-### Foundation
+### Repository foundation
 
-- Establish the pnpm workspace.
+The initial repository foundation has established:
 
-- Configure TypeScript.
+- The pnpm workspace.
+- The monorepo directory structure.
+- Node.js and pnpm version requirements.
+- Turborepo installation and root configuration.
+- GitHub Flow and pull request workflow.
+- Repository security configuration.
+- GitHub Actions foundations.
+- Repository governance and planning documentation.
 
-- Configure Turborepo.
+### TypeScript infrastructure
 
-- Configure tsdown.
+The initial shared TypeScript infrastructure has been established.
 
-- Establish shared ESLint and Prettier configuration.
+The remaining work includes:
 
-- Establish testing infrastructure.
+- Configure workspace packages and applications to extend the shared base configuration.
+- Validate package-specific and application-specific compiler settings.
+- Ensure TypeScript configurations support the planned tsdown build process.
+- Establish consistent type-check commands.
+- Validate the configuration against actual workspace projects.
 
-- Define package boundaries and entry points.
+### Monorepo task orchestration
 
+Turborepo is established at the repository root.
 
-### Repository workflow
+The remaining work includes:
 
-- Configure GitHub Flow.
+- Review and validate root task configuration.
+- Establish dependency-aware task execution.
+- Configure task dependencies and execution order.
+- Validate local caching and cache restoration.
+- Define cacheable and always-run tasks.
+- Establish persistent and concurrent development tasks where required.
+- Define root-level commands and package filters.
+- Validate task execution across the workspace.
 
-- Protect `main`.
+### Build infrastructure
 
-- Create branch and PR templates.
+tsdown is the selected package bundler.
 
-- Configure pull request labels.
+The implementation must establish and validate:
 
-- Establish GitHub Actions CI workflows.
+- Shared build conventions.
+- Output formats and directory structure.
+- ESM and CommonJS requirements.
+- Declaration generation.
+- External dependency handling.
+- React peer dependency handling.
+- Package entry points and exports.
+- CSS bundling and distribution.
+- Tree-shaking and package compatibility.
 
-- Configure repository governance files.
+The first package build will act as the validation point.
 
+### Code quality
 
-### Security
+The implementation must establish:
 
-- Enable Dependabot.
+- Shared ESLint configuration.
+- TypeScript and React-specific linting.
+- Accessibility rules where appropriate.
+- Prettier configuration.
+- Formatting conventions.
+- Generated-file and output exclusions.
+- Root and package-level quality commands.
+- CI formatting and lint validation.
 
-- Enable CodeQL.
+### Testing infrastructure
 
-- Enable secret scanning and push protection.
+The implementation must establish:
 
-- Configure dependency auditing.
+- Vitest configuration.
+- Shared testing conventions.
+- Test discovery and naming conventions.
+- React Testing Library integration.
+- Appropriate DOM test environments.
+- Reusable test utilities where justified.
+- Playwright configuration.
+- Browser and end-to-end testing conventions.
+- Coverage reporting and expectations.
+- Turborepo integration.
+- Local and CI validation.
 
-- Validate workflow permissions and security.
+### CI integration
 
+The existing CI foundations will be extended to include the complete quality toolchain.
+
+The intended validation pipeline includes:
+
+- Frozen lockfile installation.
+- Formatting validation.
+- ESLint.
+- TypeScript type checking.
+- Automated tests.
+- Package builds.
+- Browser and end-to-end tests where applicable.
+- Appropriate Turbo task execution and caching.
+
+CI should provide clear failure information and maintain reasonable parity with local development commands.
 
 ### Release infrastructure
 
-- Configure Changesets.
+Release infrastructure will be introduced when package publishing begins.
 
-- Establish independent package versioning.
+This includes:
 
-- Configure npm publishing.
-
-- Establish automated release workflows.
-
-- Add README status badges.
-
+- Changesets.
+- Independent package versioning.
+- Changelog generation.
+- npm publishing.
+- Automated release workflows.
+- README status badges.
 
 ### Validation
 
@@ -990,32 +953,42 @@ In particular, the first package build should validate tsdown, declaration gener
 
 This document records the agreed engineering baseline for the free SimplifyUI ecosystem.
 
+The following decisions have been established:
+
+- The public SimplifyUI ecosystem uses a pnpm and Turborepo monorepo.
+- Node.js 26 and pnpm 12.23.0 are the current repository toolchain versions.
+- TypeScript is the standard implementation language.
+- The shared TypeScript base configuration remains framework-neutral.
+- Workspace projects extend the shared TypeScript base and introduce framework-specific settings only where required.
+- tsdown is the selected package bundler.
+- Vitest, React Testing Library and Playwright form the selected testing toolchain.
+- ESLint and Prettier form the selected code quality and formatting toolchain.
+- GitHub Flow and pull requests are mandatory.
+- Squash merging is the preferred merge strategy.
+- SimplifyUI Pro will be maintained in a separate monorepo.
+
 The following details remain subject to implementation validation:
 
-- Minimum supported Node.js version.
-
-- Exact pnpm version.
-
 - Exact Turborepo task configuration.
-
+- Package-specific TypeScript configuration.
 - tsdown build configuration.
-
+- ESM and CommonJS distribution requirements.
 - Package export and declaration strategy.
-
+- CSS bundling and distribution.
+- ESLint rule configuration and overrides.
+- Testing environments and Playwright browser configuration.
 - Coverage reporting implementation.
-
-- Exact GitHub Actions workflow triggers and job structure.
-
+- Exact GitHub Actions workflow triggers and job structure as quality gates are expanded.
 - npm publishing authentication and permissions.
-
 - Final package licensing details.
-
 
 These are implementation decisions, not reasons to delay establishing the agreed architecture and workflow.
 
 Standards may be revised when practical experience demonstrates a better approach.
 
 Changes should be deliberate and documented rather than introduced inconsistently.
+
+The current Obsidian phase roadmap and GitHub Project provide the implementation sequence and task-level tracking. This document defines the engineering standards those tasks should follow.
 
 ---
 
@@ -1026,20 +999,12 @@ SimplifyUI should be engineered to a professional standard without becoming unne
 The project should prioritise:
 
 - Clear architecture.
-
 - Small, focused implementations.
-
 - Reliable behaviour.
-
 - Strong testing.
-
 - Consistent documentation.
-
 - Secure development practices.
-
 - Predictable releases.
-
 - Maintainable package boundaries.
-
 
 **Quality should come from good engineering decisions, not from adding complexity for its own sake.**
