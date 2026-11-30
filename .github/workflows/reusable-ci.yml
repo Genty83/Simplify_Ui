@@ -1,4 +1,3 @@
-
 name: Reusable CI
 
 on:
@@ -40,3 +39,9 @@ jobs:
           node --version
           pnpm --version
           pnpm exec turbo --version
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Check formatting
+        run: pnpm format:check

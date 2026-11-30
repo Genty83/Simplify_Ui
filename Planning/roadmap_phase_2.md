@@ -21,6 +21,7 @@ This phase establishes the TypeScript configuration, build tooling, task orchest
 - [x] Establish modern ESM-oriented TypeScript module and resolution settings.
 - [ ] Ensure TypeScript configurations support the planned tsdown build process.
 - [ ] Establish consistent TypeScript type-checking commands.
+
 ### Expected Outcome
 
 A consistent TypeScript configuration that provides strong type safety across the monorepo while allowing individual packages and applications to introduce justified configuration differences.
@@ -30,15 +31,15 @@ A consistent TypeScript configuration that provides strong type safety across th
 ### Tasks
 
 - [x] Review and configure the root `turbo.json` task pipeline.
-- [ ] Define the `build`, `dev`, `lint`, `typecheck` and `test` tasks.
-- [ ] Configure dependency-aware task execution.
-- [ ] Establish appropriate task dependencies and execution ordering.
-- [ ] Configure local task caching.
-- [ ] Define which tasks are cacheable and which require execution on every run.
-- [ ] Define task outputs and cache restoration behaviour.
-- [ ] Configure persistent and concurrent development tasks where appropriate.
-- [ ] Establish consistent root-level commands for running monorepo tasks.
-- [ ] Establish conventions for targeting individual packages and applications using Turborepo filters.
+- [x] Define the `build`, `dev`, `lint`, `typecheck` and `test` tasks.
+- [x] Configure dependency-aware task execution.
+- [x] Establish appropriate task dependencies and execution ordering.
+- [x] Configure local task caching.
+- [x] Define which tasks are cacheable and which require execution on every run.
+- [x] Define task outputs and cache restoration behaviour.
+- [x] Configure persistent and concurrent development tasks where appropriate.
+- [x] Establish consistent root-level commands for running monorepo tasks.
+- [x] Establish conventions for targeting individual packages and applications using Turborepo filters.
 - [ ] Validate task execution and caching across the workspace.
 
 ### Expected Outcome
@@ -49,17 +50,17 @@ A reliable Turborepo configuration that coordinates development tasks across the
 
 ### Tasks
 
-- [ ] Establish tsdown as the standard package build tool.
-- [ ] Define shared build configuration conventions.
-- [ ] Establish standard build output directories and file naming conventions.
-- [ ] Validate ESM output requirements.
-- [ ] Evaluate whether CommonJS output is required.
+- [x] Establish tsdown as the standard package build tool.
+- [x] Define shared build configuration conventions.
+- [x] Establish standard build output directories and file naming conventions.
+- [x] Validate ESM output requirements.
+- [x] Evaluate whether CommonJS output is required.
 - [ ] Configure TypeScript declaration generation.
 - [ ] Validate generated declaration files.
-- [ ] Establish external dependency handling and bundling conventions.
-- [ ] Define how React and other peer dependencies should be handled.
-- [ ] Establish package entry-point and export conventions.
-- [ ] Evaluate CSS bundling, output and distribution requirements.
+- [x] Establish external dependency handling and bundling conventions.
+- [x] Define how React and other peer dependencies should be handled.
+- [x] Establish package entry-point and export conventions.
+- [x] Evaluate CSS bundling, output and distribution requirements.
 - [ ] Validate the build configuration using an initial package before applying it across the monorepo.
 
 ### Expected Outcome
@@ -72,16 +73,16 @@ Detailed package APIs, responsibilities and dependency contracts will be establi
 
 ### Tasks
 
-- [ ] Establish a shared root ESLint configuration.
-- [ ] Configure ESLint for TypeScript.
-- [ ] Configure appropriate React and React Hooks linting rules.
-- [ ] Evaluate accessibility-related linting rules.
-- [ ] Establish a shared root Prettier configuration.
-- [ ] Define consistent formatting rules across supported file types.
-- [ ] Configure exclusions for generated files, build outputs and other appropriate directories.
-- [ ] Establish consistent root-level lint and format commands.
-- [ ] Configure formatting validation suitable for CI.
-- [ ] Allow justified package-specific configuration overrides where necessary.
+- [x] Establish a shared root ESLint configuration.
+- [x] Configure ESLint for TypeScript.
+- [x] Configure appropriate React and React Hooks linting rules.
+- [x] Evaluate accessibility-related linting rules.
+- [x] Establish a shared root Prettier configuration.
+- [x] Define consistent formatting rules across supported file types.
+- [x] Configure exclusions for generated files, build outputs and other appropriate directories.
+- [x] Establish consistent root-level lint and format commands.
+- [x] Configure formatting validation suitable for CI.
+- [x] Allow justified package-specific configuration overrides where necessary.
 - [ ] Validate ESLint and Prettier across the monorepo.
 
 ### Expected Outcome
