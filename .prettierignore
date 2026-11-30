@@ -1,0 +1,39 @@
+node_modules/
+dist/
+build/
+out/
+.turbo/
+coverage/
+.next/
+pnpm-lock.yaml
+
+# Existing files excluded temporarily pending a repository-wide formatting pass.
+# New and modified files should follow the shared Prettier configuration.
+
+# GitHub templates and workflows
+.github/ISSUE_TEMPLATE/bug_report.md
+.github/ISSUE_TEMPLATE/feature_request.md
+.github/PULL_REQUEST_TEMPLATE/pull_request_template.md
+.github/workflows/main-ci.yml
+.github/workflows/pull-request.yml
+
+# Obsidian settings
+.obsidian/app.json
+.obsidian/appearance.json
+.obsidian/core-plugins.json
+
+# Existing project documentation
+Design/Simplify Palette.md
+README.md
+docs/CODE_OF_CONDUCT.md
+docs/CONTRIBUTING.md
+docs/SECURITY.md
+Planning/Engineering Standards And Workflow.md
+Planning/Project Vision.md
+Planning/roadmap_phase_1.md
+
+# Existing workspace and TypeScript configuration
+pnpm-workspace.yaml
+tsconfig.base.json
+tsconfig.json
+turbo.json
