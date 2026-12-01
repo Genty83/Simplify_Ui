@@ -8,6 +8,10 @@ The goal is to create a consistent, reliable and maintainable development enviro
 
 This phase establishes the TypeScript configuration, build tooling, task orchestration, code quality standards, testing infrastructure and CI integration that will support future package development.
 
+The infrastructure should favour consistency and maintainability without introducing unnecessary complexity. Shared tooling and conventions should be established at the repository level, while package-specific requirements should be handled locally where appropriate.
+
+---
+
 ## 2.1 TypeScript Infrastructure
 
 ### Tasks
@@ -25,6 +29,10 @@ This phase establishes the TypeScript configuration, build tooling, task orchest
 ### Expected Outcome
 
 A consistent TypeScript configuration that provides strong type safety across the monorepo while allowing individual packages and applications to introduce justified configuration differences.
+
+The shared configuration will remain framework-neutral. Framework-specific compiler settings, such as React, DOM and Node requirements, will be defined by the individual packages and applications that need them.
+
+---
 
 ## 2.2 Monorepo Task Orchestration
 
@@ -46,6 +54,12 @@ A consistent TypeScript configuration that provides strong type safety across th
 
 A reliable Turborepo configuration that coordinates development tasks across the monorepo, respects workspace dependencies, supports caching and provides consistent commands for local development and CI.
 
+The configuration should allow individual packages and applications to participate in the shared task pipeline through their own package scripts.
+
+Final validation of dependency-aware execution and caching will take place as actual workspace packages are introduced.
+
+---
+
 ## 2.3 Build Infrastructure
 
 ### Tasks
@@ -65,9 +79,15 @@ A reliable Turborepo configuration that coordinates development tasks across the
 
 ### Expected Outcome
 
-A standardised and validated build system that produces reliable package outputs and TypeScript declarations, handles external dependencies correctly and provides a foundation for future package distribution.
+A standardised build system that produces reliable package outputs and TypeScript declarations, handles external dependencies correctly and provides a foundation for future package distribution.
+
+The shared build conventions should provide consistency without preventing individual packages from introducing justified build-specific configuration.
+
+Declaration generation and the complete build process will be validated against an initial real package before the conventions are adopted across the workspace.
 
 Detailed package APIs, responsibilities and dependency contracts will be established during Package Foundations.
+
+---
 
 ## 2.4 Code Quality
 
@@ -83,7 +103,7 @@ Detailed package APIs, responsibilities and dependency contracts will be establi
 - [x] Establish consistent root-level lint and format commands.
 - [x] Configure formatting validation suitable for CI.
 - [x] Allow justified package-specific configuration overrides where necessary.
-- [ ] Validate ESLint and Prettier across the monorepo.
+- [ ] Validate ESLint and Prettier across the monorepo as workspace packages and applications are introduced.
 
 ### Expected Outcome
 
@@ -91,31 +111,41 @@ Consistent code quality and formatting standards across the monorepo, supported 
 
 ESLint will focus on code quality and potential issues, while Prettier will handle formatting.
 
+Root-level linting and formatting commands have been established and successfully validated against the current repository. Further validation will take place as workspace packages and applications are introduced.
+
+---
+
 ## 2.5 Testing Infrastructure
 
 ### Tasks
 
-- [ ] Establish Vitest as the primary unit and integration testing framework.
-- [ ] Configure shared Vitest conventions and TypeScript support.
-- [ ] Define test discovery, naming and organisation conventions.
-- [ ] Configure React Testing Library for React component testing.
-- [ ] Establish suitable DOM testing environments.
+- [x] Establish Vitest as the primary unit and integration testing framework.
+- [x] Configure shared Vitest conventions and TypeScript support.
+- [x] Define test discovery, naming and organisation conventions.
+- [x] Configure React Testing Library for React component testing.
+- [x] Establish suitable DOM testing environments.
 - [ ] Create reusable testing utilities where justified.
-- [ ] Establish Playwright for end-to-end browser testing.
-- [ ] Configure Playwright browser projects and test execution.
-- [ ] Define conventions for unit, integration and end-to-end tests.
-- [ ] Configure test coverage reporting.
-- [ ] Establish coverage expectations based on risk and importance rather than an arbitrary universal percentage.
-- [ ] Integrate appropriate testing commands into the Turborepo task pipeline.
+- [ ] Establish Playwright for end-to-end browser testing (deferred until application development).
+- [ ] Configure Playwright browser projects and test execution (deferred until application development).
+- [x] Define conventions for unit, integration and end-to-end tests.
+- [x] Configure test coverage reporting.
+- [x] Establish coverage expectations based on risk and importance rather than an arbitrary universal percentage.
+- [x] Integrate appropriate testing commands into the Turborepo task pipeline.
 - [ ] Validate test execution locally and through CI.
 
 ### Expected Outcome
 
 A testing foundation that supports framework-independent utilities, React components and complete application workflows.
 
+Vitest will provide the primary unit and integration testing framework, with React Testing Library supporting component testing and jsdom providing a suitable DOM environment.
+
 Testing tools will be adopted according to individual package and application requirements rather than forcing every workspace project to use every testing tool.
 
-Tests should focus on observable behaviour and user interactions rather than implementation details.
+Tests should focus on observable behaviour and user interactions rather than implementation details. Test coverage expectations should reflect the risk and importance of the code being tested rather than an arbitrary universal percentage.
+
+Playwright will be introduced when application development begins and meaningful end-to-end testing can be established.
+
+---
 
 ## 2.6 CI Integration
 
@@ -128,7 +158,7 @@ Tests should focus on observable behaviour and user interactions rather than imp
 - [ ] Integrate TypeScript type checking.
 - [ ] Integrate unit and integration testing.
 - [ ] Integrate package build validation.
-- [ ] Configure appropriate Playwright execution within CI.
+- [ ] Configure appropriate Playwright execution within CI when end-to-end testing is introduced.
 - [ ] Ensure pull requests run the required development infrastructure checks.
 - [ ] Ensure main branch validation runs the required checks.
 - [ ] Integrate Turborepo commands rather than duplicating task execution logic in GitHub Actions.
@@ -142,7 +172,13 @@ A fully integrated CI validation process that automatically checks code quality,
 
 The existing reusable CI workflow will be extended rather than unnecessarily replaced.
 
+CI should use the same root-level commands and Turborepo task orchestration established for local development wherever practical.
+
+Playwright execution will be incorporated when the application testing infrastructure is introduced.
+
 Release publishing automation and package release workflows remain outside the scope of this phase and will be addressed during Release & Publishing.
+
+---
 
 ## 2.7 Phase Completion Criteria
 
@@ -151,21 +187,25 @@ Development Infrastructure is complete when:
 - [ ] Shared TypeScript configuration is established.
 - [ ] Package and application TypeScript configuration conventions are established.
 - [ ] Strict type checking is operational.
+- [ ] Package-level TypeScript configurations adopt the shared base where appropriate.
 - [ ] Turborepo task orchestration is configured and validated.
 - [ ] Dependency-aware task execution works correctly.
 - [ ] Local task caching is operational.
 - [ ] Standardised tsdown build configuration is established.
-- [ ] Build outputs and TypeScript declarations are validated.
+- [ ] Build outputs and TypeScript declarations are validated against an initial package.
 - [ ] ESM and any required additional module formats are supported.
 - [ ] Shared ESLint configuration is operational.
 - [ ] Shared Prettier configuration is operational.
 - [ ] Standardised testing infrastructure is established.
-- [ ] Unit, integration and end-to-end testing foundations are operational.
+- [ ] Unit and integration testing foundations are operational.
+- [ ] End-to-end testing requirements and implementation approach are established for application development.
 - [ ] Coverage reporting is configured.
 - [ ] Required development infrastructure checks are integrated into GitHub Actions.
 - [ ] Pull request validation successfully runs the required checks.
 - [ ] Main branch validation successfully runs the required checks.
 - [ ] All required local and CI validation commands run successfully.
+
+---
 
 ## 2.8 Current Status
 
@@ -175,17 +215,36 @@ Development Infrastructure is complete when:
 - [x] Root TypeScript configuration established.
 - [x] TypeScript conventions agreed for packages and applications.
 - [x] Strict compiler settings and modern ESM configuration established.
-- [x] Initial Turborepo task declarations established for build, development, linting, type checking and testing.
+- [x] Initial Turborepo task pipeline established.
+- [x] Dependency-aware task execution, caching and task conventions configured.
+- [x] Standardised tsdown build tooling established.
+- [x] Shared ESLint configuration established.
+- [x] Shared Prettier configuration established.
+- [x] Root-level lint and formatting commands established and locally validated.
+- [x] Vitest unit and integration testing infrastructure established.
+- [x] React Testing Library and jsdom testing configuration established.
+- [x] Shared testing conventions and test discovery established.
+- [x] V8 coverage reporting configured.
+- [x] Root testing commands integrated with Turborepo.
+- [x] Testing documentation established.
 
 ### Outstanding
 
 - [ ] Configure individual packages and applications to extend the shared TypeScript configuration.
-- [ ] Establish TypeScript build support and consistent type-checking commands.
-- [ ] Complete and validate Turborepo task orchestration and caching.
-- [ ] Establish tsdown build infrastructure.
-- [ ] Configure ESLint and Prettier.
-- [ ] Establish testing infrastructure.
-- [ ] Integrate the development tooling into the existing CI workflows.
+- [ ] Complete TypeScript build support and establish consistent package-level type-checking commands.
+- [ ] Validate Turborepo task execution and caching across actual workspace packages.
+- [ ] Configure and validate TypeScript declaration generation.
+- [ ] Validate tsdown build output using an initial package.
+- [ ] Validate ESLint and Prettier across actual workspace packages and applications.
+- [ ] Introduce reusable testing utilities where justified.
+- [ ] Integrate and validate the required development infrastructure checks through GitHub Actions.
+- [ ] Validate complete testing execution locally and through CI.
+- [ ] Validate package builds and type checking through CI.
+
+### Deferred Work
+
+- [ ] Introduce Playwright when application development begins.
+- [ ] Configure browser projects and end-to-end test execution when an application and meaningful end-to-end testing requirements exist.
 
 **Status:** Development Infrastructure is in progress.
 
@@ -193,13 +252,15 @@ Development Infrastructure is complete when:
 
 The remaining implementation tasks are tracked in sections 2.1–2.6.
 
-The scope and intended outcomes for all six sections have been reviewed and agreed.
+The foundational tooling has been established across TypeScript, monorepo task orchestration, build tooling, code quality and testing.
 
-Initial TypeScript infrastructure and Turborepo task declarations have been established. The remaining work covers package-level configuration, task orchestration, build tooling, code quality, testing infrastructure and CI integration.
+Local validation is passing for the currently implemented tooling. Further validation is required against actual workspace packages, generated build outputs and the extended CI workflow.
+
+Some validation tasks will naturally be completed as the first packages and applications are introduced. Deferred application-level testing work will be addressed when it becomes relevant.
 
 ### Project Management
 
-The GitHub Project board will be kept aligned with this roadmap.
+The GitHub Project board will remain aligned with this roadmap.
 
 Each actionable task should be represented by an appropriate GitHub Project issue and categorised using the established issue type, area and priority labels.
 
@@ -209,16 +270,22 @@ The roadmap should be updated as work is completed, with the GitHub Project boar
 
 The completed roadmap will provide a record of the development infrastructure established and the foundation for subsequent package development.
 
+---
+
 ## Next Phase
 
 Proceed to [Phase 3 – Package Foundations](roadmap_phase_3.md) once Development Infrastructure is complete.
+
+---
 
 ## Final Phase Status
 
 **Development Infrastructure is in progress.**
 
-The scope and objectives for TypeScript configuration, monorepo task orchestration, build tooling, code quality, testing infrastructure and CI integration have been agreed.
+The foundational development tooling has been established across TypeScript, monorepo task orchestration, build tooling, code quality and testing.
 
-Initial implementation has begun with the establishment of shared TypeScript configuration, root TypeScript settings and initial Turborepo task declarations.
+The remaining work focuses on package-level adoption, validating real build and task execution, and completing CI integration.
+
+Playwright and browser-based end-to-end testing will be introduced when application development begins.
 
 The remaining tasks are organised in the GitHub Project board and will be completed through the agreed development workflow.
