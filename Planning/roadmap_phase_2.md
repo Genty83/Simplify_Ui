@@ -32,6 +32,8 @@ A consistent TypeScript configuration that provides strong type safety across th
 
 The shared configuration will remain framework-neutral. Framework-specific compiler settings, such as React, DOM and Node requirements, will be defined by the individual packages and applications that need them.
 
+The root TypeScript infrastructure has been established and locally validated. Package-level adoption, type-checking commands and integration with the build process remain outstanding and will be validated as workspace packages are introduced.
+
 ---
 
 ## 2.2 Monorepo Task Orchestration
@@ -56,7 +58,7 @@ A reliable Turborepo configuration that coordinates development tasks across the
 
 The configuration should allow individual packages and applications to participate in the shared task pipeline through their own package scripts.
 
-Final validation of dependency-aware execution and caching will take place as actual workspace packages are introduced.
+Initial task definitions, caching conventions and root-level commands have been established. Final validation of dependency-aware execution and caching will take place as actual workspace packages are introduced.
 
 ---
 
@@ -124,26 +126,32 @@ Root-level linting and formatting commands have been established and successfull
 - [x] Define test discovery, naming and organisation conventions.
 - [x] Configure React Testing Library for React component testing.
 - [x] Establish suitable DOM testing environments.
-- [ ] Create reusable testing utilities where justified.
+- [x] Assess reusable testing utilities; none are justified before package tests exist.
 - [ ] Establish Playwright for end-to-end browser testing (deferred until application development).
 - [ ] Configure Playwright browser projects and test execution (deferred until application development).
 - [x] Define conventions for unit, integration and end-to-end tests.
 - [x] Configure test coverage reporting.
 - [x] Establish coverage expectations based on risk and importance rather than an arbitrary universal percentage.
 - [x] Integrate appropriate testing commands into the Turborepo task pipeline.
-- [ ] Validate test execution locally and through CI.
+- [x] Validate test execution locally and through CI.
 
 ### Expected Outcome
 
 A testing foundation that supports framework-independent utilities, React components and complete application workflows.
 
-Vitest will provide the primary unit and integration testing framework, with React Testing Library supporting component testing and jsdom providing a suitable DOM environment.
+Vitest provides the primary unit and integration testing framework, with React Testing Library supporting component testing and jsdom providing a suitable DOM environment.
 
 Testing tools will be adopted according to individual package and application requirements rather than forcing every workspace project to use every testing tool.
 
 Tests should focus on observable behaviour and user interactions rather than implementation details. Test coverage expectations should reflect the risk and importance of the code being tested rather than an arbitrary universal percentage.
 
+The initial testing infrastructure has been implemented and validated. Root-level commands for unit tests, React tests, coverage and the combined test workflow execute successfully. Testing has also been integrated into the reusable CI workflow and successfully validated through pull request CI. No reusable test utilities are justified yet because the workspace contains no packages or test suites.
+
+No application or package test suites have been introduced yet. The current validation confirms that the infrastructure and commands execute successfully; it does not represent application test coverage.
+
 Playwright will be introduced when application development begins and meaningful end-to-end testing can be established.
+
+The testing infrastructure has been validated locally and through CI. As no workspace packages or test files currently exist, this confirms the testing commands and integration rather than actual application test coverage. Test coverage will be established as packages and applications are developed.
 
 ---
 
@@ -151,20 +159,20 @@ Playwright will be introduced when application development begins and meaningful
 
 ### Tasks
 
-- [ ] Review the existing reusable CI workflow and identify the required changes.
-- [ ] Integrate dependency installation and frozen lockfile validation.
-- [ ] Integrate ESLint validation.
-- [ ] Integrate Prettier formatting checks.
-- [ ] Integrate TypeScript type checking.
-- [ ] Integrate unit and integration testing.
-- [ ] Integrate package build validation.
+- [x] Review the existing reusable CI workflow and identify the required changes.
+- [x] Integrate dependency installation and frozen lockfile validation.
+- [x] Integrate ESLint validation.
+- [x] Integrate Prettier formatting checks.
+- [x] Integrate TypeScript type checking.
+- [x] Integrate unit and integration testing.
+- [x] Integrate package build validation.
 - [ ] Configure appropriate Playwright execution within CI when end-to-end testing is introduced.
-- [ ] Ensure pull requests run the required development infrastructure checks.
-- [ ] Ensure main branch validation runs the required checks.
-- [ ] Integrate Turborepo commands rather than duplicating task execution logic in GitHub Actions.
-- [ ] Configure appropriate dependency and task caching.
-- [ ] Ensure validation failures are clearly reported and prevent unsuccessful changes from passing.
-- [ ] Validate consistency between local development commands and CI execution.
+- [x] Ensure pull requests run the required development infrastructure checks.
+- [x] Ensure main branch validation runs the required checks.
+- [x] Integrate Turborepo commands rather than duplicating task execution logic in GitHub Actions.
+- [x] Configure appropriate dependency and task caching.
+- [x] Ensure validation failures are clearly reported and prevent unsuccessful changes from passing.
+- [x] Validate consistency between local development commands and CI execution.
 
 ### Expected Outcome
 
@@ -173,6 +181,10 @@ A fully integrated CI validation process that automatically checks code quality,
 The existing reusable CI workflow will be extended rather than unnecessarily replaced.
 
 CI should use the same root-level commands and Turborepo task orchestration established for local development wherever practical.
+
+The test command was added to the reusable CI workflow and successfully executed through pull request CI. The workflow has since been expanded to include the other root-level checks; that expanded workflow still needs a successful GitHub Actions run.
+
+The reusable CI workflow now runs lint, formatting, type-check, tests and build after a frozen-lockfile install. It restores and saves the local Turborepo cache. Both pull request and main branch workflows call this reusable workflow. Root-level checks pass locally; package-specific build and cache behaviour remain to be validated when workspace packages are added, and the expanded workflow still requires a successful GitHub Actions run.
 
 Playwright execution will be incorporated when the application testing infrastructure is introduced.
 
@@ -184,9 +196,9 @@ Release publishing automation and package release workflows remain outside the s
 
 Development Infrastructure is complete when:
 
-- [ ] Shared TypeScript configuration is established.
-- [ ] Package and application TypeScript configuration conventions are established.
-- [ ] Strict type checking is operational.
+- [x] Shared TypeScript configuration is established.
+- [x] Package and application TypeScript configuration conventions are established.
+- [x] Strict type checking is operational.
 - [ ] Package-level TypeScript configurations adopt the shared base where appropriate.
 - [ ] Turborepo task orchestration is configured and validated.
 - [ ] Dependency-aware task execution works correctly.
@@ -194,14 +206,14 @@ Development Infrastructure is complete when:
 - [ ] Standardised tsdown build configuration is established.
 - [ ] Build outputs and TypeScript declarations are validated against an initial package.
 - [ ] ESM and any required additional module formats are supported.
-- [ ] Shared ESLint configuration is operational.
-- [ ] Shared Prettier configuration is operational.
-- [ ] Standardised testing infrastructure is established.
-- [ ] Unit and integration testing foundations are operational.
-- [ ] End-to-end testing requirements and implementation approach are established for application development.
-- [ ] Coverage reporting is configured.
-- [ ] Required development infrastructure checks are integrated into GitHub Actions.
-- [ ] Pull request validation successfully runs the required checks.
+- [x] Shared ESLint configuration is operational.
+- [x] Shared Prettier configuration is operational.
+- [x] Standardised testing infrastructure is established.
+- [x] Unit and integration testing foundations are operational.
+- [x] End-to-end testing requirements and implementation approach are established for application development.
+- [x] Coverage reporting is configured.
+- [x] Required development infrastructure checks are integrated into GitHub Actions.
+- [ ] Pull request validation successfully runs the complete required infrastructure checks.
 - [ ] Main branch validation successfully runs the required checks.
 - [ ] All required local and CI validation commands run successfully.
 
@@ -227,6 +239,15 @@ Development Infrastructure is complete when:
 - [x] V8 coverage reporting configured.
 - [x] Root testing commands integrated with Turborepo.
 - [x] Testing documentation established.
+- [x] Local unit, React and coverage test commands successfully validated.
+- [x] Testing integrated into the reusable CI workflow.
+- [x] Pull request CI successfully validated through PR #35.
+- [x] Lint, formatting, type-check, test and build commands integrated into reusable CI.
+- [x] Pull request and main branch workflows configured to run the reusable CI workflow.
+- [x] Turborepo cache restore and save configured in CI.
+- [x] Root type-check, lint, formatting, test and build commands successfully run locally.
+- [x] End-to-end testing approach established: introduce Playwright when application development begins.
+- [x] Reusable test utility need assessed; defer utilities until package tests provide a concrete reuse case.
 
 ### Outstanding
 
@@ -236,10 +257,10 @@ Development Infrastructure is complete when:
 - [ ] Configure and validate TypeScript declaration generation.
 - [ ] Validate tsdown build output using an initial package.
 - [ ] Validate ESLint and Prettier across actual workspace packages and applications.
-- [ ] Introduce reusable testing utilities where justified.
-- [ ] Integrate and validate the required development infrastructure checks through GitHub Actions.
-- [ ] Validate complete testing execution locally and through CI.
+- [ ] Validate the expanded CI workflow successfully on a pull request and main branch.
+- [ ] Validate complete testing execution locally and through CI as workspace packages and tests are introduced.
 - [ ] Validate package builds and type checking through CI.
+- [ ] Validate main branch CI coverage against the expanded workflow.
 
 ### Deferred Work
 
@@ -254,7 +275,9 @@ The remaining implementation tasks are tracked in sections 2.1–2.6.
 
 The foundational tooling has been established across TypeScript, monorepo task orchestration, build tooling, code quality and testing.
 
-Local validation is passing for the currently implemented tooling. Further validation is required against actual workspace packages, generated build outputs and the extended CI workflow.
+The initial testing infrastructure has been implemented, documented and validated locally and through pull request CI. Root-level type-checking, lint, formatting, test and build commands now pass locally, and the reusable CI workflow is configured to run them for pull requests and main branch pushes. Playwright is planned for application development, and reusable testing utilities will be added when package tests establish a concrete need.
+
+Further validation is required against actual workspace packages, generated build outputs, package-level TypeScript configurations, cache behaviour with package tasks and a successful run of the expanded CI workflow.
 
 Some validation tasks will naturally be completed as the first packages and applications are introduced. Deferred application-level testing work will be addressed when it becomes relevant.
 
@@ -284,7 +307,9 @@ Proceed to [Phase 3 – Package Foundations](roadmap_phase_3.md) once Developmen
 
 The foundational development tooling has been established across TypeScript, monorepo task orchestration, build tooling, code quality and testing.
 
-The remaining work focuses on package-level adoption, validating real build and task execution, and completing CI integration.
+The initial testing infrastructure has been successfully integrated into the reusable CI workflow and validated through pull request CI. The broader infrastructure checks have now been added to the same workflow and pass locally at the root level.
+
+The remaining work focuses on package-level adoption, validating real build and task execution, and validating the expanded workflow through GitHub Actions. The workspace package and application directories are currently empty, so declaration generation, package builds, package-level type checking and dependency-aware Turbo caching await the first real workspace package.
 
 Playwright and browser-based end-to-end testing will be introduced when application development begins.
 
