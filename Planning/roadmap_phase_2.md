@@ -182,9 +182,9 @@ The existing reusable CI workflow will be extended rather than unnecessarily rep
 
 CI should use the same root-level commands and Turborepo task orchestration established for local development wherever practical.
 
-The test command was added to the reusable CI workflow and successfully executed through pull request CI. The workflow has since been expanded to include the other root-level checks; that expanded workflow still needs a successful GitHub Actions run.
+The test command was added to the reusable CI workflow and successfully executed through pull request CI. The workflow has since been expanded to include the other root-level checks, and all four required checks passed on PR #36. The corresponding main branch run remains to be confirmed.
 
-The reusable CI workflow now runs lint, formatting, type-check, tests and build after a frozen-lockfile install. It restores and saves the local Turborepo cache. Both pull request and main branch workflows call this reusable workflow. Root-level checks pass locally; package-specific build and cache behaviour remain to be validated when workspace packages are added, and the expanded workflow still requires a successful GitHub Actions run.
+The reusable CI workflow now runs lint, formatting, type-check, tests and build after a frozen-lockfile install. It restores and saves the local Turborepo cache. Both pull request and main branch workflows call this reusable workflow. Root-level checks pass locally, and the expanded workflow passed all four required checks on PR #36. The main branch run remains to be confirmed. Package-specific build and cache behaviour await workspace packages.
 
 Playwright execution will be incorporated when the application testing infrastructure is introduced.
 
@@ -213,7 +213,7 @@ Development Infrastructure is complete when:
 - [x] End-to-end testing requirements and implementation approach are established for application development.
 - [x] Coverage reporting is configured.
 - [x] Required development infrastructure checks are integrated into GitHub Actions.
-- [ ] Pull request validation successfully runs the complete required infrastructure checks.
+- [x] Pull request validation successfully runs the complete required infrastructure checks (PR #36).
 - [ ] Main branch validation successfully runs the required checks.
 - [ ] All required local and CI validation commands run successfully.
 
@@ -246,6 +246,7 @@ Development Infrastructure is complete when:
 - [x] Pull request and main branch workflows configured to run the reusable CI workflow.
 - [x] Turborepo cache restore and save configured in CI.
 - [x] Root type-check, lint, formatting, test and build commands successfully run locally.
+- [x] Expanded pull request CI passed all four required checks through PR #36.
 - [x] End-to-end testing approach established: introduce Playwright when application development begins.
 - [x] Reusable test utility need assessed; defer utilities until package tests provide a concrete reuse case.
 
@@ -257,7 +258,8 @@ Development Infrastructure is complete when:
 - [ ] Configure and validate TypeScript declaration generation.
 - [ ] Validate tsdown build output using an initial package.
 - [ ] Validate ESLint and Prettier across actual workspace packages and applications.
-- [ ] Validate the expanded CI workflow successfully on a pull request and main branch.
+- [x] Validate the expanded CI workflow successfully on pull request #36.
+- [ ] Validate the expanded CI workflow successfully on the main branch.
 - [ ] Validate complete testing execution locally and through CI as workspace packages and tests are introduced.
 - [ ] Validate package builds and type checking through CI.
 - [ ] Validate main branch CI coverage against the expanded workflow.
@@ -275,9 +277,9 @@ The remaining implementation tasks are tracked in sections 2.1–2.6.
 
 The foundational tooling has been established across TypeScript, monorepo task orchestration, build tooling, code quality and testing.
 
-The initial testing infrastructure has been implemented, documented and validated locally and through pull request CI. Root-level type-checking, lint, formatting, test and build commands now pass locally, and the reusable CI workflow is configured to run them for pull requests and main branch pushes. Playwright is planned for application development, and reusable testing utilities will be added when package tests establish a concrete need.
+The initial testing infrastructure has been implemented, documented and validated locally and through pull request CI. Root-level type-checking, lint, formatting, test and build commands now pass locally, and the reusable CI workflow is configured to run them for pull requests and main branch pushes. The expanded pull request workflow passed all four required checks in PR #36. Main branch execution remains to be confirmed. Playwright is planned for application development, and reusable testing utilities will be added when package tests establish a concrete need.
 
-Further validation is required against actual workspace packages, generated build outputs, package-level TypeScript configurations, cache behaviour with package tasks and a successful run of the expanded CI workflow.
+Further validation is required against actual workspace packages, generated build outputs, package-level TypeScript configurations, cache behaviour with package tasks and a successful main branch run of the expanded CI workflow.
 
 Some validation tasks will naturally be completed as the first packages and applications are introduced. Deferred application-level testing work will be addressed when it becomes relevant.
 
@@ -309,7 +311,7 @@ The foundational development tooling has been established across TypeScript, mon
 
 The initial testing infrastructure has been successfully integrated into the reusable CI workflow and validated through pull request CI. The broader infrastructure checks have now been added to the same workflow and pass locally at the root level.
 
-The remaining work focuses on package-level adoption, validating real build and task execution, and validating the expanded workflow through GitHub Actions. The workspace package and application directories are currently empty, so declaration generation, package builds, package-level type checking and dependency-aware Turbo caching await the first real workspace package.
+The remaining work focuses on package-level adoption, validating real build and task execution, and confirming the expanded workflow on the main branch. The workspace package and application directories are currently empty, so declaration generation, package builds, package-level type checking and dependency-aware Turbo caching await the first real workspace package.
 
 Playwright and browser-based end-to-end testing will be introduced when application development begins.
 
