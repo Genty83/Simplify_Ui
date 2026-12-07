@@ -1,0 +1,20 @@
+{
+  "name": "@simplify-ui/shared",
+  "version": "0.1.0",
+  "description": "Framework-independent utilities shared across SimplifyUI packages",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "scripts": {
+    "build": "tsdown src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --config ../../vitest.shared.mts"
+  }
+}
