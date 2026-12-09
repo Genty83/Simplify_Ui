@@ -1,0 +1,24 @@
+{
+  "name": "@simplify-ui/theme",
+  "version": "0.1.0",
+  "description": "Design tokens and theming infrastructure for SimplifyUI",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --config ../../vitest.react.mts --passWithNoTests"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}
