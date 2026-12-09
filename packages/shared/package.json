@@ -1,8 +1,9 @@
 {
   "name": "@simplify-ui/shared",
   "version": "0.1.0",
-  "description": "Framework-independent utilities shared across SimplifyUI packages",
+  "description": "Shared React utilities for SimplifyUI",
   "type": "module",
+  "sideEffects": false,
   "files": [
     "dist"
   ],
@@ -13,8 +14,11 @@
     }
   },
   "scripts": {
-    "build": "tsdown src/index.ts",
+    "build": "tsdown",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --config ../../vitest.shared.mts"
+    "test": "vitest run --config ../../vitest.react.mts --passWithNoTests"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
   }
 }
