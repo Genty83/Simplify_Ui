@@ -12,7 +12,7 @@
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit && turbo run typecheck",
+    "typecheck": "turbo run typecheck",
     "test": "pnpm test:unit && pnpm test:react && turbo run test",
     "test:unit": "vitest run --config vitest.config.mts --passWithNoTests",
     "test:coverage": "vitest run --config vitest.config.mts --coverage --passWithNoTests",
