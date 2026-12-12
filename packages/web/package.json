@@ -16,7 +16,7 @@
   "scripts": {
     "build": "tsdown",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --config ../../vitest.react.mts --passWithNoTests"
+    "test": "vitest run --config ../../vitest.package.react.mts --passWithNoTests"
   },
   "peerDependencies": {
     "react": "^19.0.0"
